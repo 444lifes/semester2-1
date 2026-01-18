@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Matcha</title>
+</head>
+
+<body style="
+  margin:0;
+  padding:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background-color:#111;
+  font-family:Arial, sans-serif;
+">
+
+  <div id="root" style="
+    background-color:#2c3c0f;
+    padding:40px;
+    border-radius:14px;
+    width:320px;
+    text-align:center;
+    box-shadow:0 0 20px rgba(0,0,0,0.6);
+  ">
+
+    <h2 style="color:#caff8a; margin-bottom:25px;">
+      Login Matcha
+    </h2>
+
+    <input
+      type="text"
+      placeholder="username"
+      id="usernameInput"
+      style="
+        width:100%;
+        padding:12px;
+        border:none;
+        border-radius:6px;
+        margin-bottom:15px;
+        outline:none;
+      "
+    >
+
+    <input
+      type="password"
+      placeholder="password"
+      id="passwordInput"
+      style="
+        width:100%;
+        padding:12px;
+        border:none;
+        border-radius:6px;
+        margin-bottom:20px;
+        outline:none;
+      "
+    >
+
+    <button
+      onclick="onLogin()"
+      style="
+        width:100%;
+        padding:12px;
+        background-color:#5d7c1f;
+        color:white;
+        border:none;
+        border-radius:6px;
+        font-weight:bold;
+        cursor:pointer;
+      "
+    >
+      LOGIN
+    </button>
+
+    <p id="message" style="
+      color:#ff6b6b;
+      margin-top:15px;
+      font-size:14px;
+    "></p>
+
+  </div>
+
+<script>
+  let usernameInput = document.getElementById("usernameInput");
+  let passwordInput = document.getElementById("passwordInput");
+  let message = document.getElementById("message");
+
+  if (localStorage.getItem("isLogin") === "true") {
+    window.location.href = "etalase.html";
+  }
+
+  function onLogin() {
+    let username = usernameInput.value;
+    let password = passwordInput.value;
+
+    if (username === "bapakque" && password === "bapakquetercinta") {
+      localStorage.setItem("isLogin", "true");
+      localStorage.setItem("username", username);
+
+      alert("berhasil login bapak, otiwi pindah page");
+      window.location.href = "etalase.html";
+    } else {
+      message.innerText = "wadohh ada yang salah iki bapakk";
+    }
+  }
+</script>
+
+</body>
+</html>

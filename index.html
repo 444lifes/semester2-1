@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Matcha</title>
+  <style>
+    *, html, body {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      font-family: fantasy;
+      background: black;
+    }
+
+    #intro {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      min-width: 100%;
+      min-height: 100%;
+      transform: translate(-50%, -50%);
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 2;
+    }
+
+    .intro_matcha {
+      position: relative;
+      z-index: 3;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .content {
+      margin-left: 80px;
+      color: greenyellow;
+      max-width: 500px;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .title-row img {
+      width: 80px;
+      height: 80px;
+    }
+
+    .content h1 {
+      font-size: 36px;
+      font-weight: bold;
+    }
+
+    .content p {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    #btn1 {
+      border: none;
+      padding: 14px 24px;
+      color: white;
+      background-color: green;
+      font-weight: 800;
+      width: 200px;
+      cursor: pointer;
+    }
+
+    #btn2 {
+      border: none;
+      padding: 14px 24px;
+      color: white;
+      background-color: green;
+      font-weight: 800;
+      width: 200px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <video autoplay muted loop id="intro">
+    <source src="Matcha_Intro.mp4" type="video/mp4">
+  </video>
+
+  <div class="overlay"></div>
+
+  <div class="intro_matcha">
+    <div class="content">
+      <div class="title-row">
+        <img src="logo_transparency.png" alt="Matcha Logo">
+        <h1>MATCHA EXTERNAL</h1>
+      </div>
+      <p>matcha adalah external roblox terbaik yang pernah ada</p>
+      <button id="btn1" onclick="triggerBtn()">PAUSE</button>
+      <button id="btn2" onclick="goPage()">NEXT PAGE>></button>
+    </div>
+  </div>
+
+  <script>
+    const intro = document.getElementById("intro")
+    const btn = document.getElementById("btn")
+
+    function triggerBtn() {
+      if (intro.paused) {
+        intro.play()
+        btn.innerHTML = "PAUSE"
+      } else {
+        intro.pause()
+        btn.innerHTML = "PLAY"
+      }
+    }
+    function goPage() {
+        window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>

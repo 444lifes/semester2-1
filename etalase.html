@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matcha</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <button class="back-btn" onclick="goBack()">← Back</button>
+    <span class="nav-title">Matcha External</span>
+  </nav>
+
+  <div class="container">
+    <div class="wrapper">
+      <div class="card">
+        <h1>Matcha External</h1>
+        <img src="matcha-product.png" alt="Matcha Product">
+        <button class="btn" onclick="openPopup()">DESC</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="popup" id="popup">
+    <div class="popup-content">
+      <span class="close" onclick="closePopup()">×</span>
+
+      <div class="popup-body">
+        <img src="matcha-product.png" alt="Matcha Product">
+
+        <div class="popup-text">
+          <h2>Matcha External</h2>
+          <p>
+            Matcha External adalah produk premium untuk Roblox
+            dengan performa stabil, aman, dan tampilan modern.
+            Cocok untuk pengguna yang menginginkan pengalaman terbaik.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openPopup() {
+      document.getElementById("popup").style.display = "flex";
+    }
+
+    function closePopup() {
+      document.getElementById("popup").style.display = "none";
+    }
+
+    function goBack() {
+      window.location.href = "index.html";
+    }
+  </script>
+
+</body>
+</html>
